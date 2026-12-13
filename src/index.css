@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply bg-ink-950 font-sans text-slate-300 antialiased;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.3);
+}
+
+.circuit-bg {
+  background-image:
+    linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.section-title {
+  @apply font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl;
+}
+
+.eyebrow {
+  @apply font-mono text-xs uppercase tracking-[0.2em] text-volt-cyan;
+}
+
+.card {
+  @apply rounded-2xl border border-white/10 bg-ink-800/70 p-6 backdrop-blur transition duration-300 hover:border-volt-cyan/40 hover:bg-ink-700/60;
+}
+
+.tag {
+  @apply inline-block rounded-md border border-volt/30 bg-volt/10 px-2.5 py-1 font-mono text-xs text-sky-200;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-medium transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-volt-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950;
+}
+
+.btn-primary {
+  @apply btn bg-gradient-to-r from-volt to-volt-cyan text-ink-950 hover:brightness-110;
+}
+
+.btn-ghost {
+  @apply btn border border-white/15 text-slate-200 hover:border-volt-cyan/60 hover:text-white;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .spotlight {
+    background-image:
+      radial-gradient(520px circle at var(--mx, 70%) var(--my, 20%), rgba(34, 211, 238, 0.06), transparent 60%),
+      linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+    background-size: auto, 44px 44px, 44px 44px;
+    background-attachment: fixed, scroll, scroll;
+  }
+}
+
+.signal-flow {
+  stroke-dasharray: 6 22;
+  animation: flow 2.4s linear infinite;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -56;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-flow {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
